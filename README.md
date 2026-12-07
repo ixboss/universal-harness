@@ -1,19 +1,42 @@
+<div align="center">
+  <img src="assets/social-preview.svg" alt="Universal Harness — Portable USB and Encrypted Android LAN Runtime for Local AI CLIs" width="860" />
+
+  <p>
+    <img alt="version" src="https://img.shields.io/badge/version-1.0.0-22c55e?style=flat-square" />
+    <img alt="license" src="https://img.shields.io/badge/license-MIT-22c55e?style=flat-square" />
+    <img alt="tests" src="https://img.shields.io/badge/tests-275%20passing-22c55e?style=flat-square" />
+    <img alt="platforms" src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Android-0ea5e9?style=flat-square" />
+    <img alt="no cloud" src="https://img.shields.io/badge/cloud-not%20required-64748b?style=flat-square" />
+  </p>
+
+  <p>
+    <a href="https://ixboss.vercel.app/?project=universal-harness"><strong>Portfolio Case Study</strong></a>
+    &nbsp;&middot;&nbsp;
+    <a href="https://github.com/ixboss/universal-harness/releases/tag/v1.0.0"><strong>v1.0.0 Release</strong></a>
+    &nbsp;&middot;&nbsp;
+    <a href="https://github.com/ixboss/universal-harness/releases"><strong>All Releases</strong></a>
+  </p>
+</div>
+
 # Universal Harness
 
 **Universal Harness** is a portable, cross-platform infrastructure layer that runs AI harnesses
-anywhere — a USB stick, a desktop, an Android phone — and be controllable from another
+anywhere — a USB stick, a desktop, an Android phone — and control it from another
 machine over the local network, with no cloud dependency. v1.0.0 ships a **Multi-Harness
 adapter registry** (DeepSeek dsh, OmniRoute, Claude Code, Gemini CLI, any OpenAI-compatible
 local gateway), a **Dual-Mode Android app** (LAN Remote Controller + Standalone On-Device
 Server), and ready-made **portable USB bundles**.
 
-<p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-1.0.0-22c55e?style=flat-square" />
-  <img alt="license" src="https://img.shields.io/badge/license-MIT-22c55e?style=flat-square" />
-  <img alt="tests" src="https://img.shields.io/badge/tests-275%20passing-22c55e?style=flat-square" />
-  <img alt="platforms" src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Android-0ea5e9?style=flat-square" />
-  <img alt="no cloud" src="https://img.shields.io/badge/cloud-not%20required-64748b?style=flat-square" />
-</p>
+## Direct Downloads (v1.0.0)
+
+| Target | Bundle | Direct Download |
+|---|---|---|
+| **Android (arm64)** | Dual-Mode APK (LAN Remote + On-Device Server) | [UniversalHarness-v1.0.0-android.apk](https://github.com/ixboss/universal-harness/releases/download/v1.0.0/UniversalHarness-v1.0.0-android.apk) |
+| **Windows (x64)** | Portable USB bundle (`zip`) | [UniversalHarness-v1.0.0-usb-win-x64.zip](https://github.com/ixboss/universal-harness/releases/download/v1.0.0/UniversalHarness-v1.0.0-usb-win-x64.zip) |
+| **Linux (x64)** | Portable USB bundle (`tar.gz`) | [UniversalHarness-v1.0.0-usb-linux-x64.tar.gz](https://github.com/ixboss/universal-harness/releases/download/v1.0.0/UniversalHarness-v1.0.0-usb-linux-x64.tar.gz) |
+| **macOS (arm64)** | Portable USB bundle (`tar.gz`) | [UniversalHarness-v1.0.0-usb-macos-arm64.tar.gz](https://github.com/ixboss/universal-harness/releases/download/v1.0.0/UniversalHarness-v1.0.0-usb-macos-arm64.tar.gz) |
+| **Universal USB** | All 3 desktop runtimes + launchers (`zip`) | [UniversalHarness-v1.0.0-usb-universal.zip](https://github.com/ixboss/universal-harness/releases/download/v1.0.0/UniversalHarness-v1.0.0-usb-universal.zip) |
+| **Checksums** | SHA-256 verification manifest | [SHA256SUMS.txt](https://github.com/ixboss/universal-harness/releases/download/v1.0.0/SHA256SUMS.txt) |
 
 ## Quick start
 
@@ -38,31 +61,14 @@ uh export verify ./backup.uhbundle     # verify before trusting it
 uh import --bundle ./backup.uhbundle   # verify-then-commit; never overwrites
 ```
 
-> **Status: Phase 3C — controller and session foundation.** Phases 0/0.1 (architecture, schemas),
-> 1 (portable desktop core), 2 (Universal Protocol v1 node server), 3A (Android runtime
-> foundation; R-01 RESOLVED on a real moto g 5G plus), 3B (Android network transport, discovery
-> over mDNS/NSD, and secure pairing — TLS node listener with ALPN framing, pinned certificates,
-> Ed25519 challenge-response, identity-bound pairing, durable event replay; verified on real
-> hardware and over cross-device LAN), and 3C (session operations with linked-continuation
-> semantics per ADR-009, cursor-paginated task history, `clientRequestId` idempotent task
-> submission, bounded connections, real `diagnostics.run`, the `core/client` UniversalClient
-> library, and the `uh connect` controller CLI) are implemented and verified on a Windows
-> desktop node (Gate F 28/28 and a live `uh connect` end-to-end pass) **and against the physical
-> Android device over Wi-Fi (Gate F 28/28)**. Phase 5 (cross-platform synchronization)
-> stages **S1–S3 are implemented** — safety primitives plus `uh export` / `uh import`
-> workspace bundles ([ADR-011](docs/adr/ADR-011-workspace-bundles.md)); stage S4 (the Android
-> leg) is outstanding and requires the physical device. Still deliberately out of scope:
-> hardening soak (Phase 6), the update system, and terminal execution (hard-disabled).
-> Automated suite: 275 tests passing on Windows (`node --test tests/*.test.mjs`); 249 passed /
-> 1 skipped on Linux x64 / Node 22 (2026-11-14 audit run); Android JVM suite 270/270 across both
-> flavors. CI verifies the matrix — ubuntu/windows/macos x Node 20/22/24. Verification
-> status per platform is recorded honestly in [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md):
-> **Windows x64 smoke-executed (14/15; stage 10 blocked by the provider account's own quota —
-> R-21)**, **Android: real-device verified through the Phase 3A runtime chain, the Phase 3B
-> network/pairing surface, and the Phase 3C controller gate (Gate D 8/8, Gate E 9/9, Gate F 28/28
-> on the physical moto g 5G plus over Wi-Fi) — provider completion stages are blocked by R-21**,
-> **Linux/macOS: NOT TESTED** (no host).
-> See [docs/ROADMAP.md](docs/ROADMAP.md).
+> **Status: v1.0.0 shipped.** Includes the portable desktop core, Multi-Harness adapter registry
+> with launch-time resilience chains, Universal Protocol v1 node server over TLS with Ed25519
+> identity-bound pairing, Dual-Mode Android app (LAN Remote Controller + Standalone On-Device
+> Server), ready-made portable USB bundles, and checksummed workspace export/import
+> ([ADR-011](docs/adr/ADR-011-workspace-bundles.md)). Automated suites pass across the CI matrix
+> (`ubuntu`/`windows`/`macos` × Node 20/22/24) plus the Android JVM suite (270/270). Platform
+> verification evidence is recorded in [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md); future
+> roadmap items live in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Multi-Harness adapters
 

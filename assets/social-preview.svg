@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="Universal Harness — Portable USB and Encrypted Android LAN Runtime for Local AI CLIs">
+  <defs>
+    <radialGradient id="glow-cyan" cx="22%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.18"/>
+      <stop offset="55%" stop-color="#00E5FF" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#05070B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-purple" cx="80%" cy="82%" r="55%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#8B5CF6" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#05070B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="border-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#334155" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="divider-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#00E5FF" stop-opacity="0.45"/>
+      <stop offset="75%" stop-color="#8B5CF6" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Obsidian Canvas -->
+  <rect width="1280" height="640" fill="#05070B"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+  <rect width="1280" height="640" fill="url(#glow-cyan)"/>
+  <rect width="1280" height="640" fill="url(#glow-purple)"/>
+
+  <!-- Outer Frame -->
+  <rect x="24" y="24" width="1232" height="592" rx="24" fill="none" stroke="url(#border-grad)" stroke-width="1.5"/>
+  <!-- Top Accent Hairline -->
+  <rect x="440" y="24" width="400" height="2" rx="1" fill="url(#accent-grad)" opacity="0.85"/>
+
+  <!-- Geometric USB / Node-Bridge Vector Mark -->
+  <g transform="translate(640, 146)">
+    <!-- Outer Emblem Container -->
+    <rect x="-58" y="-58" width="116" height="116" rx="26" fill="#0B101B" stroke="url(#border-grad)" stroke-width="1.75"/>
+    <rect x="-50" y="-50" width="100" height="100" rx="20" fill="#070B13" stroke="#1E293B" stroke-width="1"/>
+
+    <!-- Left USB Connector Body -->
+    <rect x="-34" y="-12" width="18" height="24" rx="4" fill="none" stroke="#00E5FF" stroke-width="2.5"/>
+    <line x1="-29" y1="-5" x2="-21" y2="-5" stroke="#00E5FF" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-29" y1="5" x2="-21" y2="5" stroke="#00E5FF" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Encrypted Bridge Bus -->
+    <line x1="-16" y1="0" x2="12" y2="0" stroke="url(#accent-grad)" stroke-width="3" stroke-linecap="round"/>
+    <!-- Central Core Node -->
+    <polygon points="0,-13 11,0 0,13 -11,0" fill="#05070B" stroke="url(#accent-grad)" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="3.5" fill="#00E5FF"/>
+
+    <!-- Branching LAN Node Links -->
+    <path d="M 11 0 L 20 -20 L 29 -20" fill="none" stroke="#00E5FF" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 11 0 L 20 20 L 29 20" fill="none" stroke="#8B5CF6" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="11" y1="0" x2="29" y2="0" stroke="url(#accent-grad)" stroke-width="2.25" stroke-linecap="round"/>
+
+    <!-- Endpoint Nodes (Desktop / Mobile / Peer) -->
+    <circle cx="33" cy="-20" r="5" fill="#05070B" stroke="#00E5FF" stroke-width="2.25"/>
+    <circle cx="33" cy="0" r="5" fill="#05070B" stroke="#38BDF8" stroke-width="2.25"/>
+    <rect x="28" y="15" width="10" height="10" rx="2.5" fill="#05070B" stroke="#8B5CF6" stroke-width="2.25"/>
+  </g>
+
+  <!-- Title -->
+  <text x="640" y="286" text-anchor="middle" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="66" font-weight="800" letter-spacing="-1.5">
+    Universal Harness
+  </text>
+
+  <!-- Subtitle -->
+  <text x="640" y="340" text-anchor="middle" fill="#94A3B8" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" letter-spacing="0.1">
+    Portable USB &amp; Encrypted Android LAN Runtime for Local AI CLIs
+  </text>
+
+  <!-- 3 Proof Pills -->
+  <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">
+    <!-- Pill 1: Zero Cloud -->
+    <rect x="245" y="392" width="190" height="46" rx="23" fill="#0B111E" stroke="#00E5FF" stroke-opacity="0.45" stroke-width="1.25"/>
+    <circle cx="277" cy="415" r="4.5" fill="#00E5FF"/>
+    <text x="350" y="421" text-anchor="middle" fill="#E2E8F0">Zero Cloud</text>
+
+    <!-- Pill 2: Win/Linux/macOS/Android -->
+    <rect x="455" y="392" width="320" height="46" rx="23" fill="#0B111E" stroke="url(#accent-grad)" stroke-opacity="0.55" stroke-width="1.25"/>
+    <circle cx="485" cy="415" r="4.5" fill="#38BDF8"/>
+    <text x="625" y="421" text-anchor="middle" fill="#E2E8F0">Win/Linux/macOS/Android</text>
+
+    <!-- Pill 3: Ed25519 TLS LAN -->
+    <rect x="795" y="392" width="240" height="46" rx="23" fill="#0B111E" stroke="#8B5CF6" stroke-opacity="0.55" stroke-width="1.25"/>
+    <circle cx="825" cy="415" r="4.5" fill="#8B5CF6"/>
+    <text x="925" y="421" text-anchor="middle" fill="#E2E8F0">Ed25519 TLS LAN</text>
+  </g>
+
+  <!-- Footer Divider -->
+  <rect x="340" y="506" width="600" height="1.5" fill="url(#divider-grad)"/>
+
+  <!-- Repository URL -->
+  <text x="640" y="556" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="500" letter-spacing="0.4">
+    github.com/ixboss/universal-harness
+  </text>
+</svg>
