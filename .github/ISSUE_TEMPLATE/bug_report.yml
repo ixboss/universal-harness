@@ -1,0 +1,38 @@
+name: Bug Report
+description: Report a bug in Universal Harness (CLI, node server, adapters, or Android app)
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected to happen.
+    validations:
+      required: true
+  - type: dropdown
+    id: adapter
+    attributes:
+      label: Harness Adapter
+      options:
+        - codex
+        - opencode
+        - claude-code
+        - gemini-cli
+        - deepseek
+        - omniroute
+        - openai-compatible
+        - N/A (Android / Protocol / Bundle)
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: OS & Node / Android Version
+      placeholder: "e.g., Ubuntu 24.04 / Node 22.14, Windows 11, macOS 15, Android 15"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce & Logs
+      description: Include `uh doctor` output if applicable (redact any tokens or keys).

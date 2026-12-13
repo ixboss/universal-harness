@@ -4,7 +4,7 @@
 
 ## Scope and trust model
 
-A Universal Harness node runs on an operator's machine (desktop, or the Android app). Controller devices pair with the node over TLS and act within granted scopes. The harness adapters (dsh, claude-code, gemini-cli, omniroute, openai-compatible) are child processes of the node, running as the same OS user. Node identity and TLS private keys live in the device-local state directory (0600 files on POSIX, DPAPI CurrentUser on Windows).
+A Universal Harness node runs on an operator's machine (desktop, or the Android app). Controller devices pair with the node over TLS and act within granted scopes. The harness adapters (dsh, codex, opencode, claude-code, gemini-cli, omniroute, openai-compatible) are child processes of the node, running as the same OS user. Node identity and TLS private keys live in the device-local state directory (0600 files on POSIX, DPAPI CurrentUser on Windows).
 
 Trust boundaries:
 

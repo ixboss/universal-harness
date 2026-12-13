@@ -85,7 +85,7 @@ export async function loadOrCreateControllerKey({ p, profile = 'default', secure
           'Restore the controller key from a backup, or delete the stored entry to re-pair deliberately.');
       }
     } catch (e) {
-      if (e instanceof UhError) throw e;
+      if (e instanceof UhError && e.code !== ERR.SECURE_STORAGE_UNAVAILABLE) throw e;
       /* backend unavailable — fall through to the file */
     }
   }

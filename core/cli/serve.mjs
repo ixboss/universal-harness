@@ -37,7 +37,7 @@ import path from 'node:path';
 import { devicePaths } from '../paths/mod.mjs';
 
 const SERVE_USAGE = `Usage: uh serve [--listen tls://host:port | loopback://host:port]
-                 [--adapter deepseek|omniroute|openai-compatible|claude-code|gemini-cli]
+                 [--adapter deepseek|omniroute|openai-compatible|codex|opencode|claude-code|gemini-cli]
                  [--platform android] [--arch arm64] [--node-kind android]
 
 Runs the Universal Harness node server speaking Universal Protocol v1
@@ -233,6 +233,8 @@ function adapterOptionsFor(name, a, apiKeys = {}) {
     : name === 'openai-compatible' ? a.openaiCompatible
     : name === 'claude-code' ? a.claudeCode
     : name === 'gemini-cli' ? a.geminiCli
+    : name === 'codex' ? a.codex
+    : name === 'opencode' ? a.opencode
     : {};
   const keyName = name === 'omniroute' ? 'omniroute'
     : name === 'openai-compatible' ? 'openaiCompatible' : name;

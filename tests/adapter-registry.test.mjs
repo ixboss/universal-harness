@@ -13,15 +13,56 @@ import { listAdapters, normalizeAdapterName, createNamedAdapter } from '../core/
 import { taskEnvAllowlist } from '../core/executor/mod.mjs';
 import { createAdapterExecutor } from '../core/executor/mod.mjs';
 
-test('registry: five adapters, aliases resolve, unknown rejected', () => {
+test('registry: seven adapters, aliases resolve, unknown rejected', () => {
   const ids = listAdapters().map((a) => a.id);
-  assert.deepEqual(ids, ['deepseek', 'omniroute', 'openai-compatible', 'claude-code', 'gemini-cli']);
+  assert.deepEqual(ids, ['deepseek', 'omniroute', 'openai-compatible', 'claude-code', 'gemini-cli', 'codex', 'opencode']);
   assert.equal(normalizeAdapterName('dsh'), 'deepseek');
   assert.equal(normalizeAdapterName('Claude'), 'claude-code');
   assert.equal(normalizeAdapterName('GEMINI-CLI'), 'gemini-cli');
+  assert.equal(normalizeAdapterName('codex-cli'), 'codex');
+  assert.equal(normalizeAdapterName('open-code'), 'opencode');
   assert.equal(normalizeAdapterName('openai'), 'openai-compatible');
   assert.equal(normalizeAdapterName('nope'), null);
   assert.throws(() => createNamedAdapter('nope', {}), /unknown harness adapter/);
+});
+
+test('codex adapter parses codex exec --json item.completed NDJSON events', async () => {
+  const adapter = createNamedAdapter('codex', {
+    command: process.execPath,
+    args: [
+      '-e',
+      'console.log(JSON.stringify({type:"thread.started",thread_id:"t1"})); console.log(JSON.stringify({type:"item.completed",item:{id:"i1",type:"agent_message",text:"codex ok"}}));',
+    ],
+    log: null,
+  });
+  await adapter.launch();
+  const chunks = [];
+  adapter.on('event', (p) => chunks.push(p.delta || ''));
+  await new Promise((resolve, reject) => {
+    adapter.on('exit', (info) => { try { assert.equal(info.code, 0); resolve(); } catch (e) { reject(e); } });
+    adapter.prompt({ text: 'ping' });
+  });
+  assert.ok(chunks.join('').includes('codex ok'));
+  assert.equal(adapter.report().adapter, 'codex');
+  await adapter.cancel();
+});
+
+test('opencode adapter launches a real child, streams output, and exits cleanly', async () => {
+  const adapter = createNamedAdapter('opencode', {
+    command: process.execPath,
+    args: ['-e', 'console.log("opencode stream ok")'],
+    log: null,
+  });
+  await adapter.launch();
+  const chunks = [];
+  adapter.on('event', (p) => chunks.push(p.delta || ''));
+  await new Promise((resolve, reject) => {
+    adapter.on('exit', (info) => { try { assert.equal(info.code, 0); resolve(); } catch (e) { reject(e); } });
+    adapter.prompt({ text: 'ping' });
+  });
+  assert.ok(chunks.join('').includes('opencode stream ok'));
+  assert.equal(adapter.report().adapter, 'opencode');
+  await adapter.cancel();
 });
 
 test('openai-compatible adapter streams SSE deltas into task.output frames', async () => {

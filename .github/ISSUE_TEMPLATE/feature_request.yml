@@ -1,0 +1,16 @@
+name: Feature or Adapter Request
+description: Propose a new CLI harness adapter, protocol improvement, or workflow feature
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Use Case
+      description: Describe the workflow gap or new harness you want supported.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: How should it behave via `uh` CLI, config, or Android controller?

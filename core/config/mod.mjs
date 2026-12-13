@@ -30,7 +30,7 @@ export const DEFAULT_CONFIG = {
   adapter: {
     // The active harness adapter (Multi-Harness registry, core/adapter/
     // registry.mjs): deepseek | omniroute | openai-compatible | claude-code |
-    // gemini-cli. Resolved per serve/exec: --adapter flag > UH_ADAPTER env >
+    // gemini-cli | codex | opencode. Resolved per serve/exec: --adapter flag > UH_ADAPTER env >
     // this value.
     harness: 'deepseek',
     // Launch-time fallbacks tried in order when the active adapter cannot
@@ -42,11 +42,13 @@ export const DEFAULT_CONFIG = {
     maxTokens: null,
     timeouts: {},
     // Per-harness settings (overridden by UH_OMNIROUTE_* / UH_OPENAI_* /
-    // UH_CLAUDE_* / UH_GEMINI_* environment variables).
+    // UH_CLAUDE_* / UH_GEMINI_* / UH_CODEX_* / UH_OPENCODE_* environment variables).
     omniroute: { baseUrl: null, model: null, apiKeyRef: null },
     openaiCompatible: { baseUrl: null, model: null, apiKeyRef: null },
     claudeCode: { command: null, args: null },
     geminiCli: { command: null, args: null },
+    codex: { command: null, args: null },
+    opencode: { command: null, args: null },
   },
   // Bounded connection management for the network listener (Phase 3C). The
   // defaults keep room for several legitimate LAN controllers while capping

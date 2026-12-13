@@ -10,6 +10,8 @@
 //   openai-compatible  the same HTTP/SSE transport with neutral defaults, for
 //                      any local router (llama.cpp server, LM Studio, Ollama
 //                      with /v1, vLLM, …)
+//   codex              the OpenAI Codex CLI (`codex exec --json`) streaming process
+//   opencode           the OpenCode CLI (`opencode run`) streaming process
 //   claude-code        the Claude Code CLI as a one-shot streaming process
 //   gemini-cli         the Gemini CLI as a one-shot streaming process
 //
@@ -74,6 +76,20 @@ export const ADAPTERS = {
     description: 'The Gemini CLI in one-shot mode, streamed line by line.',
     requiresRuntime: false,
   },
+  codex: {
+    id: 'codex',
+    label: 'OpenAI Codex CLI',
+    kind: 'cli-process',
+    description: 'The OpenAI Codex CLI (`codex exec --json`) in one-shot streaming JSONL mode.',
+    requiresRuntime: false,
+  },
+  opencode: {
+    id: 'opencode',
+    label: 'OpenCode CLI',
+    kind: 'cli-process',
+    description: 'The OpenCode CLI (`opencode run`) in one-shot streaming mode.',
+    requiresRuntime: false,
+  },
 };
 
 const ALIASES = {
@@ -86,6 +102,10 @@ const ALIASES = {
   'claude-code': 'claude-code',
   gemini: 'gemini-cli',
   'gemini-cli': 'gemini-cli',
+  codex: 'codex',
+  'codex-cli': 'codex',
+  opencode: 'opencode',
+  'open-code': 'opencode',
 };
 
 export function listAdapters() {
@@ -142,6 +162,18 @@ export function createNamedAdapter(name, opts = {}) {
         args: opts.args || (opts.env?.UH_GEMINI_ARGS ? shellWords(opts.env.UH_GEMINI_ARGS) : ['-p']),
         promptMode: opts.promptMode || 'arg',
         label: 'gemini-cli' });
+    case 'codex':
+      return createCliProcessAdapter({ ...base, ...opts, timeouts: T,
+        command: opts.command || opts.env?.UH_CODEX_COMMAND || 'codex',
+        args: opts.args || (opts.env?.UH_CODEX_ARGS ? shellWords(opts.env.UH_CODEX_ARGS) : ['exec', '--json']),
+        promptMode: opts.promptMode || 'arg',
+        label: 'codex' });
+    case 'opencode':
+      return createCliProcessAdapter({ ...base, ...opts, timeouts: T,
+        command: opts.command || opts.env?.UH_OPENCODE_COMMAND || 'opencode',
+        args: opts.args || (opts.env?.UH_OPENCODE_ARGS ? shellWords(opts.env.UH_OPENCODE_ARGS) : ['run']),
+        promptMode: opts.promptMode || 'arg',
+        label: 'opencode' });
     default:
       throw new UhError(ERR.UH_INTERNAL, `adapter "${id}" has no factory`);
   }
@@ -703,7 +735,7 @@ function collectStrings(value, out = [], depth = 0) {
   if (typeof value === 'string') { if (value.trim()) out.push(value); return out; }
   if (Array.isArray(value)) { for (const v of value) collectStrings(v, out, depth + 1); return out; }
   if (typeof value === 'object') {
-    for (const key of ['text', 'content', 'delta', 'message', 'chunk']) {
+    for (const key of ['text', 'content', 'delta', 'message', 'chunk', 'item']) {
       if (value[key] != null) collectStrings(value[key], out, depth + 1);
     }
   }

@@ -20,12 +20,12 @@
 
 # Universal Harness
 
-**Universal Harness** is a portable, cross-platform infrastructure layer that runs AI harnesses
-anywhere — a USB stick, a desktop, an Android phone — and control it from another
-machine over the local network, with no cloud dependency. v1.0.0 ships a **Multi-Harness
-adapter registry** (DeepSeek dsh, OmniRoute, Claude Code, Gemini CLI, any OpenAI-compatible
-local gateway), a **Dual-Mode Android app** (LAN Remote Controller + Standalone On-Device
-Server), and ready-made **portable USB bundles**.
+**Universal Harness** is a portable, cross-platform infrastructure layer that runs AI coding
+harnesses anywhere — a USB stick, a desktop, or an Android phone — and controls them from another
+machine over the local network with zero cloud dependency. It ships a **Multi-Harness adapter
+registry** (**OpenAI Codex CLI**, **OpenCode**, **Claude Code**, **Gemini CLI**, DeepSeek dsh,
+OmniRoute, and any OpenAI-compatible local gateway), a **Dual-Mode Android app** (LAN Remote
+Controller + Standalone On-Device Server), and ready-made **portable USB bundles**.
 
 ## Direct Downloads (v1.0.0)
 
@@ -80,20 +80,22 @@ an adapter from the registry in `core/adapter/registry.mjs`:
 | `deepseek` | `@deepseek-ai/dsh` stdio JSON-RPC | the original, hash-pinned dsh SDK harness |
 | `omniroute` | OpenAI-compatible HTTP + SSE | a local multi-account OmniRoute router/gateway |
 | `openai-compatible` | OpenAI-compatible HTTP + SSE | any local router: llama.cpp server, LM Studio, Ollama `/v1`, vLLM |
+| `codex` | CLI process (`codex exec --json`) | OpenAI Codex CLI (streaming JSONL) |
+| `opencode` | CLI process (`opencode run`) | OpenCode CLI |
 | `claude-code` | CLI process (stream JSON) | the Claude Code CLI |
 | `gemini-cli` | CLI process | the Gemini CLI |
 
 Select the active harness three ways (in precedence order):
 
 ```bash
-uh serve --adapter omniroute            # 1. CLI flag
-UH_ADAPTER=claude-code uh serve         # 2. environment variable
-uh config set adapter.harness omniroute # 3. portable config (no hand-editing JSON)
+uh serve --adapter codex                # 1. CLI flag (OpenAI Codex CLI over TLS/LAN)
+UH_ADAPTER=opencode uh serve            # 2. environment variable
+uh config set adapter.harness codex     # 3. portable config (no hand-editing JSON)
 ```
 
 `uh adapters` lists the registered adapters and the active one. Per-adapter settings are managed
-with `uh config` (`adapter.omniroute.baseUrl`, `adapter.claudeCode.command`, …) with
-`UH_OMNIROUTE_*` / `UH_OPENAI_*` / `UH_CLAUDE_*` / `UH_GEMINI_*` environment overrides. API keys
+with `uh config` (`adapter.codex.command`, `adapter.opencode.command`, `adapter.omniroute.baseUrl`, …) with
+`UH_CODEX_*` / `UH_OPENCODE_*` / `UH_OMNIROUTE_*` / `UH_OPENAI_*` / `UH_CLAUDE_*` / `UH_GEMINI_*` environment overrides. API keys
 are never stored in the portable config: point `adapter.<name>.apiKeyRef` at a name in the OS
 secure store, or use environment variables.
 
